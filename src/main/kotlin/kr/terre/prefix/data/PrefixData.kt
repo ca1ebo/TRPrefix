@@ -1,12 +1,12 @@
 package kr.terre.prefix.data
 
 import kr.hqservice.framework.bukkit.core.HQBukkitPlugin
-import kr.hqservice.framework.global.core.component.Bean
+import kr.hqservice.framework.global.core.component.Component
 import kr.hqservice.framework.yaml.config.HQYamlConfiguration
 import kr.hqservice.framework.yaml.config.impl.HQYamlConfigurationImpl
 import java.io.File
 
-@Bean
+@Component
 class PrefixData(
     private val plugin: HQBukkitPlugin
 ) {
