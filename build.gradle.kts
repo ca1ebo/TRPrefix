@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "kr.terre.prefix"
-version = "1.0.1"
+version = "1.0.2"
 
 repositories {
     maven("https://maven.hqservice.kr/repository/maven-public")

@@ -13,8 +13,11 @@ class PrefixService(
 
     fun load() {
         val config = prefixData.config
+
         config.getKeys().forEach { key ->
-            val uuid = runCatching { UUID.fromString(key) }.getOrNull() ?: return@forEach
+            val uuid = runCatching { UUID.fromString(key) }.getOrNull()
+                ?: return@forEach
+
             val prefix = config.getString(key)
             playerPrefixes[uuid] = prefix
         }
@@ -34,12 +37,14 @@ class PrefixService(
         return playerPrefixes[uuid]
     }
 
-    fun saveData() {
+    fun save() {
         if (!isChanged) return
 
         val config = prefixData.config
 
-        config.getKeys().toList().forEach { config.set(it, null) }
+        config.getKeys()
+            .toList()
+            .forEach { config.set(it, null) }
 
         playerPrefixes.forEach { (uuid, prefix) ->
             config.set(uuid.toString(), prefix)
